@@ -1,43 +1,50 @@
-
 class Solution {
 public:
-    vector<vector<int>> threeSum(vector<int>& nums) {
-        vector<vector<int>> ans;
-        int n = nums.size();
 
-        sort(nums.begin(), nums.end());
+    vector<vector<int>>ans;
 
-        for (int i = 0; i < n - 2; i++) {
-            if (i > 0 && nums[i] == nums[i - 1])
-                continue;
+    void twoSum(vector<int>&nums,int target,int i,int j,int n1){
+        while(i<j){
+            if(nums[i]+nums[j]>target){
+                j--;
+            }
+            else if(nums[i]+nums[j]<target){
+                i++;
+            }
+            else{
+                while(i<j &&nums[i]==nums[i+1])
+                i++;
+                while(i<j &&nums[j]==nums[j-1])
+                j--;
 
-            int left = i + 1;
-            int right = n - 1;
+                ans.push_back({n1,nums[i],nums[j]});
 
-            while (left < right) {
-                int sum = nums[i] + nums[left] + nums[right];
-
-                if (sum == 0) {
-                    ans.push_back({nums[i], nums[left], nums[right]});
-
-                    int x = nums[left];
-                    int y = nums[right];
-
-                    while (left < right && nums[left] == x)
-                        left++;
-
-                    while (left < right && nums[right] == y)
-                        right--;
-                }
-                else if (sum < 0) {
-                    left++;
-                }
-                else {
-                    right--;
-                }
+                i++;
+                j--;
             }
         }
+    }
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        int n=nums.size();
 
+        if(n<3){
+            return {};
+        }
+
+        ans.clear();
+
+        sort(nums.begin(),nums.end());
+
+        for(int i=0;i<n;i++){
+            if(i>0 && nums[i]==nums[i-1]){    
+                continue;
+            }
+
+            int n1=nums[i];
+            int target=-n1;
+
+            twoSum(nums,target,i+1,n-1,n1);
+        }
         return ans;
     }
 };
