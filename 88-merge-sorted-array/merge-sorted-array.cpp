@@ -1,4 +1,3 @@
-
 class Solution {
 public:
     void merge(vector<int>& nums1, int m, vector<int>& nums2, int n) {
@@ -17,7 +16,6 @@ public:
             }
             k--;
         }
-
         while (j >= 0) {
             nums1[k] = nums2[j];
             j--;
