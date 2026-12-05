@@ -2,8 +2,7 @@ class Solution {
 public:
     bool search(vector<int>& nums, int target) {
 
-        
-        int n=nums.size();
+        int n = nums.size();
         int start = 0;
         int end = n - 1;
 
@@ -14,12 +13,12 @@ public:
             if (nums[mid] == target)
                 return true;
 
-
-            if(nums[start]==nums[mid]&&nums[mid]==nums[end]){
+            if (nums[start] == nums[mid] &&
+                nums[mid] == nums[end]) {      ////// duplicates se bachne k liyeeee    1,0,1,1,1 me target 0 ho sbme 1 1 hai
                 start++;
                 end--;
                 continue;
-            }    
+            }
 
             // Left half sorted
             if (nums[start] <= nums[mid]) {
@@ -40,6 +39,5 @@ public:
         }
 
         return false;
-        
     }
 };
