@@ -4,7 +4,7 @@ public:
         if(x<2){
             return x;
         }
-        int start=0,end=x,mid,ans;
+        int start=1,end=x,mid,ans;
         while(start<=end){
             mid=start+(end-start)/2;
             if(mid==x/mid){
