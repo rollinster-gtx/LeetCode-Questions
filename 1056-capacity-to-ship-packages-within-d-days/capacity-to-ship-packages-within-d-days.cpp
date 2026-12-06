@@ -1,10 +1,10 @@
 class Solution {
 public:
     int shipWithinDays(vector<int>& weights, int days) {
-         long long start=0,end=0,mid,ans;
+         int start=0,end=0,mid,ans;
         for(int i=0;i<weights.size();i++)
         {
-            start=max(start,(long long)weights[i]);
+            start=max(start,weights[i]);
             end+=weights[i];
         }
         
