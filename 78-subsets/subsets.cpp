@@ -1,24 +1,20 @@
 class Solution {
 public:
-    void subsequence(vector<int>& arr, int index, int n, vector<vector<int>>& ans, vector<int>& temp) {
-        if (index == n) {
-            ans.push_back(temp);
+
+    vector<vector<int>> result;
+    void solve(int i,vector<int>& nums,vector<int>&temp){
+        if(i>=nums.size()){
+            result.push_back(temp);
             return;
         }
-
-        // Not included
-        subsequence(arr, index + 1, n, ans, temp);
-
-        // Included
-        temp.push_back(arr[index]);
-        subsequence(arr, index + 1, n, ans, temp);
+        temp.push_back(nums[i]);
+        solve(i+1,nums,temp);
         temp.pop_back();
+        solve(i+1,nums,temp);
     }
-
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<vector<int>> ans;
-        vector<int> temp;
-        subsequence(nums, 0, nums.size(), ans, temp);
-        return ans;
+        vector<int>temp;
+        solve(0,nums,temp);
+        return result;
     }
 };
