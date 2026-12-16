@@ -1,38 +1,29 @@
 class Solution {
 public:
-
-    void parenth(int n,int left,int right,vector<string>&ans, string &temp)
-    {
-
-        if(left+right==2*n)
-        {
-            ans.push_back(temp);
+    vector<string>result;
+    void solve(string& curr, int n,int open,int close){
+        if(curr.length()==2*n){
+            result.push_back(curr);
             return;
         }
-
-
-        // left parenth
-        if(left<n)
-        {
-            temp.push_back('(');
-            parenth(n,left+1,right,ans,temp);
-            temp.pop_back();
+        if(open<n){
+            curr.push_back('(');
+            solve(curr,n,open+1,close);
+            curr.pop_back();
         }
-        // right parenth
-         if(right<left)
-        {
-            temp.push_back(')');
-            parenth(n,left,right+1,ans,temp);
-            temp.pop_back();
+        if(close<open){
+            curr.push_back(')');
+            solve(curr,n,open,close+1);
+            curr.pop_back();
         }
-
+        
     }
     vector<string> generateParenthesis(int n) {
-        vector<string>ans;
-        string temp;
-        parenth(n,0,0,ans,temp);
-        return ans;
+        string curr="";
+        int open=0;
+        int close=0;
+        solve(curr,n,open,close);
+        return result;
 
-        
     }
 };
