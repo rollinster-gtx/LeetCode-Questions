@@ -23,6 +23,6 @@ public:
             }
         }
 
-        return NULL;
+        return 0;
     }
 };
